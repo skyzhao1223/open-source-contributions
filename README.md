@@ -1,25 +1,27 @@
 # Open Source Contributions
 
-[![PRs merged](https://img.shields.io/badge/merged%20PRs-24-2ea44f?style=flat-square)](https://github.com/skyzhao1223/open-source-contributions)
-[![Repositories](https://img.shields.io/badge/repositories-13-blue?style=flat-square)](https://github.com/skyzhao1223/open-source-contributions)
-[![Lines](https://img.shields.io/badge/lines-%2B7.2k-informational?style=flat-square)](https://github.com/skyzhao1223/open-source-contributions)
+[![PRs merged](https://img.shields.io/badge/merged%20PRs-27-2ea44f?style=flat-square)](https://github.com/skyzhao1223/open-source-contributions)
+[![Repositories](https://img.shields.io/badge/repositories-15-blue?style=flat-square)](https://github.com/skyzhao1223/open-source-contributions)
+[![Lines](https://img.shields.io/badge/lines-%2B7.3k-informational?style=flat-square)](https://github.com/skyzhao1223/open-source-contributions)
 
 Merged contributions into repositories I don't own — mostly AI agent runtimes, developer tooling and frontend infrastructure.
-**24 merged PRs across 13 repositories** (2 projects above 200k stars, 6 above 30k), all reviewed and merged by their maintainers.
+**27 merged PRs across 15 repositories** (2 projects above 200k stars, 6 above 30k), all reviewed and merged by their maintainers.
 
 - 🔧 **Root-cause fixes** in [openclaw](https://github.com/openclaw/openclaw) (392k★), [DeepSeek-Reasonix](https://github.com/esengine/DeepSeek-Reasonix) (35.8k★) and [FastGPT](https://github.com/labring/FastGPT) (29.8k★) — each shipped with regression tests.
 - 🧪 **Built the test & CI foundation** for [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) (12k★): Vitest unit tests, a smoke-render harness over all 57 demos, two new CI jobs.
 - 🚀 **Features**: buyer auto-messaging in [xianyu-auto-reply](https://github.com/zhinianboke/xianyu-auto-reply) (7.6k★), prompt-complexity model routing in [Codewhale](https://github.com/codewhale-hq/Codewhale) (41k★).
+- ⚡ **Performance**: batched DOM-observer callbacks and record-filtered menu scans in [dsh-web-mobile](https://github.com/mexiaosqwq/dsh-web-mobile) (200★), so a 19.9k-event session stops janking on a phone.
 
 ## Merged pull requests
 
 | Repository | Stars | PR | Merged | Diff | What it does |
 |---|---|---|---|---|---|
-| [`openclaw`](https://github.com/openclaw/openclaw) | 392k★ | [#172173](https://github.com/openclaw/openclaw/pull/172173) | 2026-10-15 | +55/−3 | Failover now skips same-model retries when a Chinese provider's quota is exhausted, so sessions fail over instead of stalling. |
-| [`openclaw`](https://github.com/openclaw/openclaw) | 392k★ | [#173471](https://github.com/openclaw/openclaw/pull/173471) | 2026-10-15 | +95/−17 | Malformed redaction entries are dropped instead of throwing, so one bad rule can no longer break the logging pipeline. |
-| [`openclaw`](https://github.com/openclaw/openclaw) | 392k★ | [#172379](https://github.com/openclaw/openclaw/pull/172379) | 2026-10-15 | +107/−6 | Fixed a Windows credential-staging failure where a cleanup `EBUSY`/`EPERM` **masked the real provider setup result** (false failure) — cleanup now retries and degrades to a warning without replacing the outcome. 4 parameterized regression cases. |
-| [`opencode`](https://github.com/anomalyco/opencode) | 216k★ | [#42034](https://github.com/anomalyco/opencode/pull/42034) | 2026-08-12 | +3/−3 | Fixed provider config example and PAT doc typos. |
-| [`opencode`](https://github.com/anomalyco/opencode) | 216k★ | [#42048](https://github.com/anomalyco/opencode/pull/42048) | 2026-08-12 | +2/−2 | Replaced two 404 docs links (DigitalOcean Inference Routers, opencode-daytona) with verified URLs. |
+| [`openclaw`](https://github.com/openclaw/openclaw) | 395k★ | [#172173](https://github.com/openclaw/openclaw/pull/172173) | 2026-10-15 | +55/−3 | Failover now skips same-model retries when a Chinese provider's quota is exhausted, so sessions fail over instead of stalling. |
+| [`openclaw`](https://github.com/openclaw/openclaw) | 395k★ | [#173471](https://github.com/openclaw/openclaw/pull/173471) | 2026-10-15 | +95/−17 | Malformed redaction entries are dropped instead of throwing, so one bad rule can no longer break the logging pipeline. |
+| [`openclaw`](https://github.com/openclaw/openclaw) | 395k★ | [#172379](https://github.com/openclaw/openclaw/pull/172379) | 2026-10-15 | +107/−6 | Fixed a Windows credential-staging failure where a cleanup `EBUSY`/`EPERM` **masked the real provider setup result** (false failure) — cleanup now retries and degrades to a warning without replacing the outcome. 4 parameterized regression cases. |
+| [`openclaw`](https://github.com/openclaw/openclaw) | 395k★ | [#176194](https://github.com/openclaw/openclaw/pull/176194) | 2026-10-18 | +13/−2 | Windows Gateways could exit before the listener bound: the case-insensitive environment `Proxy` crossed the schema-inspection IPC boundary and threw `DataCloneError`. Env values are now snapshotted at the boundary and platform lookup semantics restored in the child. |
+| [`opencode`](https://github.com/anomalyco/opencode) | 230k★ | [#42034](https://github.com/anomalyco/opencode/pull/42034) | 2026-08-12 | +3/−3 | Fixed provider config example and PAT doc typos. |
+| [`opencode`](https://github.com/anomalyco/opencode) | 230k★ | [#42048](https://github.com/anomalyco/opencode/pull/42048) | 2026-08-12 | +2/−2 | Replaced two 404 docs links (DigitalOcean Inference Routers, opencode-daytona) with verified URLs. |
 | [`design-resources-for-developers`](https://github.com/bradtraversy/design-resources-for-developers) | 67k★ | [#1801](https://github.com/bradtraversy/design-resources-for-developers/pull/1801) | 2026-10-16 | +1/−0 | Listed [Free for Creators](https://github.com/skyzhao1223/free-for-creators) in the Others section — unblocked by rebasing the branch onto current master. |
 | [`Codewhale`](https://github.com/codewhale-hq/Codewhale) | 41k★ | [#5257](https://github.com/codewhale-hq/Codewhale/pull/5257) | 2026-08-08 | +274/−2 | Added `model = "auto"`: a rule-based prompt-complexity classifier that routes between pro and flash tiers before the TUI starts. |
 | [`ant-design-pro`](https://github.com/ant-design/ant-design-pro) | 39k★ | [#11476](https://github.com/ant-design/ant-design-pro/pull/11476) | 2025-06-04 | +1/−1 | antd v5 deprecation migration — `destroyOnClose` → `destroyOnHidden`. |
@@ -28,39 +30,44 @@ Merged contributions into repositories I don't own — mostly AI agent runtimes,
 | [`DeepSeek-Reasonix`](https://github.com/esengine/DeepSeek-Reasonix) | 36k★ | [#7709](https://github.com/esengine/DeepSeek-Reasonix/pull/7709) | 2026-08-06 | +71/−5 | Fixed the desktop todo panel freezing at "In Progress" during long turns by preferring live `todo_write` events over stale metadata. |
 | [`FastGPT`](https://github.com/labring/FastGPT) | 30k★ | [#7590](https://github.com/labring/FastGPT/pull/7590) | 2026-08-25 | +140/−3 | Root-caused "exported backup cannot be re-imported": header-only/single-row CSVs triggered a parser delimiter heuristic that was treated as invalid data. Full service suite (3,897 tests) green. |
 | [`FastGPT`](https://github.com/labring/FastGPT) | 30k★ | [#7591](https://github.com/labring/FastGPT/pull/7591) | 2026-08-25 | +121/−121 | Normalized zh-CN typography across the RAG guide (textlint errors 98 → 4), diff stays line-for-line neutral. |
-| [`awesome-dsh-plugin`](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) | 19k★ | [#5777](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/5777) | 2026-09-23 | +6/−0 | Listed my `dsh-agent-token-stats` plugin in the DSH plugin marketplace. |
-| [`video-shotcraft`](https://github.com/Vincentwei1021/video-shotcraft) | 12k★ | [#39](https://github.com/Vincentwei1021/video-shotcraft/pull/39) | 2026-08-21 | +291/−1 | Added `ClipCard` so the library's 152 shot cards can drive **real video footage** for the first time; fixed crossfade audio stacking, `startFrom` loop freeze and layer-count boundaries per maintainer review. |
-| [`video-shotcraft`](https://github.com/Vincentwei1021/video-shotcraft) | 12k★ | [#40](https://github.com/Vincentwei1021/video-shotcraft/pull/40) | 2026-08-25 | +1989/−23 | Extracted 9 shot cards that only existed inside full-scene components into self-contained, copy-pasteable demos. |
-| [`video-shotcraft`](https://github.com/Vincentwei1021/video-shotcraft) | 12k★ | [#41](https://github.com/Vincentwei1021/video-shotcraft/pull/41) | 2026-08-25 | +311/−6 | Implemented the 3 missing transition recipes (dark-tunnel, focus-handoff, black-card). |
-| [`video-shotcraft`](https://github.com/Vincentwei1021/video-shotcraft) | 12k★ | [#42](https://github.com/Vincentwei1021/video-shotcraft/pull/42) | 2026-08-21 | +1812/−0 | Project had **zero tests** — introduced Vitest with 23 unit cases for the deterministic animation helpers, plus a CI job. |
-| [`video-shotcraft`](https://github.com/Vincentwei1021/video-shotcraft) | 12k★ | [#43](https://github.com/Vincentwei1021/video-shotcraft/pull/43) | 2026-08-21 | +188/−1 | Added a smoke-render script covering all 57 demos (first-frame render assertions), closing the "compiles but crashes at runtime" blind spot. CI job added. |
-| [`video-shotcraft`](https://github.com/Vincentwei1021/video-shotcraft) | 12k★ | [#48](https://github.com/Vincentwei1021/video-shotcraft/pull/48) | 2026-08-25 | +66/−1 | Documented the new test suite and full `ClipCard` parameter table in SKILL.md / demos README. |
-| [`munder-difflin`](https://github.com/HarnessMD/munder-difflin) | 8.9k★ | [#412](https://github.com/HarnessMD/munder-difflin/pull/412) | 2026-09-06 | +8/−5 | Fixed queued messages being silently held by a half-typed terminal draft, with the "held" hint only appearing after the agent idled. |
-| [`xianyu-auto-reply`](https://github.com/zhinianboke/xianyu-auto-reply) | 7.7k★ | [#332](https://github.com/zhinianboke/xianyu-auto-reply/pull/332) | 2026-09-19 | +384/−1 | Shipped "auto-message the buyer after a positive review" across three rating paths, with per-order dedup, failure isolation, platform-block detection, timeout idempotency and DB migration. |
+| [`awesome-dsh-plugin`](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) | 26k★ | [#5777](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/5777) | 2026-09-23 | +6/−0 | Listed my `dsh-agent-token-stats` plugin in the DSH plugin marketplace. |
+| [`video-shotcraft`](https://github.com/Vincentwei1021/video-shotcraft) | 23k★ | [#39](https://github.com/Vincentwei1021/video-shotcraft/pull/39) | 2026-08-21 | +291/−1 | Added `ClipCard` so the library's 152 shot cards can drive **real video footage** for the first time; fixed crossfade audio stacking, `startFrom` loop freeze and layer-count boundaries per maintainer review. |
+| [`video-shotcraft`](https://github.com/Vincentwei1021/video-shotcraft) | 23k★ | [#40](https://github.com/Vincentwei1021/video-shotcraft/pull/40) | 2026-08-25 | +1989/−23 | Extracted 9 shot cards that only existed inside full-scene components into self-contained, copy-pasteable demos. |
+| [`video-shotcraft`](https://github.com/Vincentwei1021/video-shotcraft) | 23k★ | [#41](https://github.com/Vincentwei1021/video-shotcraft/pull/41) | 2026-08-25 | +311/−6 | Implemented the 3 missing transition recipes (dark-tunnel, focus-handoff, black-card). |
+| [`video-shotcraft`](https://github.com/Vincentwei1021/video-shotcraft) | 23k★ | [#42](https://github.com/Vincentwei1021/video-shotcraft/pull/42) | 2026-08-21 | +1812/−0 | Project had **zero tests** — introduced Vitest with 23 unit cases for the deterministic animation helpers, plus a CI job. |
+| [`video-shotcraft`](https://github.com/Vincentwei1021/video-shotcraft) | 23k★ | [#43](https://github.com/Vincentwei1021/video-shotcraft/pull/43) | 2026-08-21 | +188/−1 | Added a smoke-render script covering all 57 demos (first-frame render assertions), closing the "compiles but crashes at runtime" blind spot. CI job added. |
+| [`video-shotcraft`](https://github.com/Vincentwei1021/video-shotcraft) | 23k★ | [#48](https://github.com/Vincentwei1021/video-shotcraft/pull/48) | 2026-08-25 | +66/−1 | Documented the new test suite and full `ClipCard` parameter table in SKILL.md / demos README. |
+| [`munder-difflin`](https://github.com/HarnessMD/munder-difflin) | 10k★ | [#412](https://github.com/HarnessMD/munder-difflin/pull/412) | 2026-09-06 | +8/−5 | Fixed queued messages being silently held by a half-typed terminal draft, with the "held" hint only appearing after the agent idled. |
+| [`xianyu-auto-reply`](https://github.com/zhinianboke/xianyu-auto-reply) | 8.4k★ | [#332](https://github.com/zhinianboke/xianyu-auto-reply/pull/332) | 2026-09-19 | +384/−1 | Shipped "auto-message the buyer after a positive review" across three rating paths, with per-order dedup, failure isolation, platform-block detection, timeout idempotency and DB migration. |
 | [`translated-content`](https://github.com/mdn/translated-content) | 2k★ | [#380](https://github.com/mdn/translated-content/pull/380) | 2021-04-14 | +1/−1 | zh-CN content fix in the JavaScript `void` operator page. |
-| [`zspace_skill`](https://github.com/coracoo/zspace_skill) | 28★ | [#6](https://github.com/coracoo/zspace_skill/pull/6) | 2026-08-06 | +765/−6 | Added the `media-naming` skill: read-only compliance scanning for media library naming, with write ops gated behind MCP confirmation. |
+| [`dsh-web-mobile`](https://github.com/mexiaosqwq/dsh-web-mobile) | 200★ | [#296](https://github.com/mexiaosqwq/dsh-web-mobile/pull/296) | 2026-11-14 | +137/−22 | Swiping a 19.9k-event session felt sticky: two `subtree` observers ran an uncached `closest()` **per mutation record**. Both now cache within a batch, and the menu observer only schedules when a record lands inside `[role="menu"]` or on `<body>`. |
+| [`awesome-design-resources`](https://github.com/hqasmei/awesome-design-resources) | 81★ | [#44](https://github.com/hqasmei/awesome-design-resources/pull/44) | 2026-10-21 | +1/−0 | Listed [Free for Creators](https://github.com/skyzhao1223/free-for-creators) in the design-resources list. |
+| [`zspace_skill`](https://github.com/coracoo/zspace_skill) | 43★ | [#6](https://github.com/coracoo/zspace_skill/pull/6) | 2026-08-06 | +765/−6 | Added the `media-naming` skill: read-only compliance scanning for media library naming, with write ops gated behind MCP confirmation. |
 
 > Stars are snapshots at the time of writing. Diffs include generated lock files where applicable.
+>
+> Two repositories no longer serve PR pages, so those links 404: `design-resources-for-developers` has pull requests disabled and `DeepSeek-Reasonix` is archived. The work itself is still verifiable in-repo — Reasonix's three commits are on `studio` (`61422d04`, `7281ba27`, `d7addef4`) and the Free for Creators entry is in the bradtraversy list.
 
 <details>
-<summary><b>Also opened — 35 PRs awaiting maintainer review</b> (not counted above)</summary>
+<summary><b>Also opened — 39 PRs awaiting maintainer review</b> (not counted above)</summary>
 
-Fixes, follow-ups and listings I opened that have **not** been merged yet. Listed for transparency; they are **not** part of the 24 merged PRs above.
+Fixes, follow-ups and listings I opened that have **not** been merged yet. Listed for transparency; they are **not** part of the 27 merged PRs above.
 
 | Repository | Stars | PRs | Theme |
 |---|---|---|---|
-| [`coze-studio`](https://github.com/coze-dev/coze-studio) | 21.7k were | 16 | nil dereference, panic recovery, shared mutable state, SQL wildcards, float NaN, concurrent cache races |
+| [`rea`](https://github.com/morluto/rea) | 482k | 1 | browser scenario-profile reclaim |
 | [`openclaw`](https://github.com/openclaw/openclaw) | 392k | 3 | upstream review gate: needs runtime behaviour proof |
-| [`xianyu-auto-reply`](https://github.com/zhinianboke/xianyu-auto-reply) | 7.7k | 3 | evaluation-path follow-ups |
-| [`opencode`](https://github.com/anomalyco/opencode) | 216k | 2 | issue linkage + docs follow-up |
+| [`hermes-agent`](https://github.com/NousResearch/hermes-agent) | 267k | 3 | plugin lifecycle bridge, cron dict splicing, profile-delete tombstone |
+| [`react`](https://github.com/react/react) | 253k | 3 | Children / useMemo DEV warnings, exhaustive-deps stability |
+| [`ant-design`](https://github.com/ant-design/ant-design) | 100k | 1 | Table selected-keys pruning |
 | [`awesome-mcp-servers`](https://github.com/punkpeye/awesome-mcp-servers) | 96k | 2 | listing my MCP servers / CLI tools |
 | [`AionUi`](https://github.com/iOfficeAI/AionUi) | 33.5k | 1 | chat text parsing fix |
-| [`AI-Scientist-v2`](https://github.com/SakanaAI/AI-Scientist-v2) | 7.3k | 1 | tolerate single-worker failures |
-| [`munder-difflin`](https://github.com/HarnessMD/munder-difflin) | 8.9k | 1 | queue hold follow-up |
-| [`GameDev-Resources`](https://github.com/Kavex/GameDev-Resources) | 7.1k | 1 | resource listing |
+| [`coze-studio`](https://github.com/coze-dev/coze-studio) | 21.7k | 16 | nil dereference, panic recovery, shared mutable state, SQL wildcards, float NaN, concurrent cache races |
 | [`awesome-claude-skills`](https://github.com/travisvn/awesome-claude-skills) | 15.4k | 1 | skill listing |
 | [`awesome-stock-resources`](https://github.com/neutraltone/awesome-stock-resources) | 14.6k | 1 | aggregated-content listing |
-| [`awesome-design-resources`](https://github.com/hqasmei/awesome-design-resources) | 78 | 1 | resource listing |
+| [`xianyu-auto-reply`](https://github.com/zhinianboke/xianyu-auto-reply) | 7.7k | 3 | evaluation-path follow-ups |
+| [`AI-Scientist-v2`](https://github.com/SakanaAI/AI-Scientist-v2) | 7.3k | 1 | tolerate single-worker failures |
+| [`GameDev-Resources`](https://github.com/Kavex/GameDev-Resources) | 7.1k | 1 | resource listing |
 | [`fucking-awesome-stock-resources`](https://github.com/Correia-jpv/fucking-awesome-stock-resources) | 47 | 1 | resource listing |
 | [`admin-template`](https://github.com/Narek-JS/admin-template) | 4 | 1 | template fix |
 
@@ -68,13 +75,15 @@ Fixes, follow-ups and listings I opened that have **not** been merged yet. Liste
 
 ## 中文说明
 
-本仓库汇总我在**第三方开源项目**中已合并的 Pull Request（不含自建项目）。24 个已合并 PR 覆盖 13 个仓库，其中 2 个 20 万 star 级、6 个 3 万 star 以上；重点在 AI Agent 运行时、开发工具链与前端基础设施，全部经维护者 review 后合并。
+本仓库汇总我在**第三方开源项目**中已合并的 Pull Request（不含自建项目）。27 个已合并 PR 覆盖 15 个仓库，其中 2 个 20 万 star 级、6 个 3 万 star 以上；重点在 AI Agent 运行时、开发工具链与前端基础设施，全部经维护者 review 后合并。
 
 ## Maintenance
 
 Curated manually; star counts are snapshots. Verified against the GitHub API
-(`author:skyzhao1223 type:pr is:merged`) and cross-checked per-repo via REST on 2026-10-17
+(`author:skyzhao1223 type:pr is:merged`) and cross-checked per-repo via REST on 2026-11-29
 (GitHub search occasionally omits recently merged PRs — e.g. the 6 video-shotcraft PRs — so counts are REST-verified).
+`scripts/refresh_stats.py` re-derives the badges and counts weekly; it falls back to `MERGED_OVERRIDES` for the two
+repositories whose PR endpoints are no longer readable (pull requests disabled / archived).
 
 ## License
 
