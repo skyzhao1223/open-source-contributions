@@ -28,6 +28,14 @@ TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
 USER = "skyzhao1223"
 REPO_LINK = re.compile(r"github\.com/([\w.-]+/[\w.-]+)")
 
+# 两个仓库的 PR 已经无法通过 API 读取：design-resources-for-developers 关闭了
+# PR 功能（/pulls 404、也不进搜索索引），DeepSeek-Reasonix 已归档（搜索不再返回）。
+# 合并数是当时核实过的，用固定值兜底，避免合计被算少。
+MERGED_OVERRIDES = {
+    "bradtraversy/design-resources-for-developers": 1,
+    "esengine/DeepSeek-Reasonix": 3,
+}
+
 
 def api(path: str) -> dict:
     url = path if path.startswith("http") else f"https://api.github.com{path}"
@@ -41,7 +49,10 @@ def api(path: str) -> dict:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return json.load(resp)
         except urllib.error.HTTPError as exc:
-            if exc.code in (403, 429) and attempt < 2:
+            if exc.code == 404:
+                # 仓库关了 PR / 归档后子资源会 404；当作「读不到」而不是崩溃。
+                return {}
+            if exc.code in (403, 429, 500, 502, 503, 504) and attempt < 2:
                 time.sleep(20)
                 continue
             raise
@@ -65,7 +76,7 @@ def merged_count(slug: str) -> int:
         oldest = pulls[-1].get("updated_at", "")[:10]
         if oldest and oldest < "2026-08-01":
             break
-    return max(search, rest)
+    return max(search, rest, MERGED_OVERRIDES.get(slug, 0))
 
 
 def open_count(slug: str) -> int:
